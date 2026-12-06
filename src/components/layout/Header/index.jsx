@@ -6,6 +6,7 @@ import DesktopMenu from './DesktopMenu';
 import MobileMenu from './MobileMenu';
 import PrimaryButton from '../../common/PrimaryButton';
 import { useState, useEffect } from 'react';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
 
 // Alturas de las barras
 const CONTACT_BAR_HEIGHT = { xs: 32, md: 40 };
@@ -57,9 +58,9 @@ export default function Header() {
                 {/* Contact Info */}
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1 }}>
                     <ContactInfo
-                        href="https://wa.me/5491124926505"
+                        href={getWhatsAppUrl()}
                         icon={<WhatsApp fontSize="small" />}
-                        text={isMobile ? null : "+54 9 11 2492 6505"}
+                        text={isMobile ? null : WHATSAPP_DISPLAY}
                     />
                     <ContactInfo
                         href="mailto:info@globalia-tech.com"

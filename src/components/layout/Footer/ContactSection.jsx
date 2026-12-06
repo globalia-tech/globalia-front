@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { Email, WhatsApp } from '@mui/icons-material';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
 
 export default function ContactSection() {
     return (
@@ -17,8 +18,8 @@ export default function ContactSection() {
                 <ContactItem
                     label="WhatsApp:"
                     icon={<WhatsApp fontSize="small" />}
-                    text="+54 9 11 2492 6505"
-                    href="https://wa.me/5491124926505"
+                    text={WHATSAPP_DISPLAY}
+                    href={getWhatsAppUrl()}
                 />
             </Box>
         </Box>

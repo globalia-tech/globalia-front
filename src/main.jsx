@@ -7,6 +7,7 @@ import QuienesSomos from "./components/QuienesSomos/QuienesSomos.jsx";
 import Contactos from './components/contactos/pages/Contactos.jsx';
 import DesarrolloWeb from "./components/desarrolloweb/DesarrolloWeb.jsx";
 import SocialMedia from "./components/SocialMedia.jsx";
+import AgendarReunion from "./components/agendar/AgendarReunion.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="contactenos" element={<Contactos />} />
           <Route path="desarrollo-web" element={<DesarrolloWeb />} />
           <Route path="social-media" element={<SocialMedia />} />
+          <Route path="foredu/agendar-demo" element={<AgendarReunion />} />
         </Route>
       </Routes>
     </BrowserRouter>

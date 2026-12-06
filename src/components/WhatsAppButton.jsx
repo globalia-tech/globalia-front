@@ -1,9 +1,8 @@
 
-import React from 'react';
+import { getWhatsAppUrl } from '../config/contact';
 
 const WhatsAppButton = () => {
-  // El enlace ultra directo que sugeriste (corrigiendo el punto por la barra /)
-  const whatsappUrl = "https://wa.me/5491124926505";
+  const whatsappUrl = getWhatsAppUrl();
 
   return (
     <a 
