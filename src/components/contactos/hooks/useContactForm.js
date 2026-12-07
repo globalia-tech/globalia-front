@@ -1,5 +1,8 @@
 import { useState } from 'react';
 
+// Mismos límites que aplica el servidor (Apps Script): si no, el texto se recortaría en silencio.
+const MAX_LENGTH = { nombre: 100, negocio: 100, email: 254, motivo: 2000 };
+
 export const useContactForm = () => {
     const [formData, setFormData] = useState({
         nombre: '',
@@ -8,7 +11,8 @@ export const useContactForm = () => {
         numeroTelefonico: '',
         email: '',
         tipoServicio: '',
-        motivo: ''
+        motivo: '',
+        hp: ''
     });
 
     const [errors, setErrors] = useState({});
@@ -49,6 +53,12 @@ export const useContactForm = () => {
             newErrors.motivo = 'El motivo de contacto es requerido';
         }
 
+        Object.entries(MAX_LENGTH).forEach(([campo, max]) => {
+            if (!newErrors[campo] && formData[campo].trim().length > max) {
+                newErrors[campo] = `Máximo ${max} caracteres`;
+            }
+        });
+
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -76,7 +86,8 @@ export const useContactForm = () => {
             numeroTelefonico: '',
             email: '',
             tipoServicio: '',
-            motivo: ''
+            motivo: '',
+            hp: ''
         });
         setErrors({});
     };

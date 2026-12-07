@@ -1,29 +1,54 @@
+const ENDPOINT =
+    'https://script.google.com/macros/s/AKfycbxduCLmtJXsyNmeZgu6uA27zBykzc9K7zDyP8nb1XFdQz1x2sIKzN4tJKHhSYmcS_OuFw/exec';
+
+const TIMEOUT_MS = 30000;
+const MENSAJE_ERROR =
+    'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
+
 export class ContactService {
     static async submitContactForm(formData) {
+        // Honeypot: si un bot rellenó el campo oculto, se simula éxito sin enviar nada.
+        if (formData.hp) {
+            return { success: true, message: 'Mensaje enviado correctamente' };
+        }
+
         const payload = {
-            Nombre: formData.nombre,
-            Negocio: formData.negocio,
+            Nombre: formData.nombre.trim(),
+            Negocio: formData.negocio.trim(),
             Telefono: formData.codigoPais + formData.numeroTelefonico,
-            Email: formData.email,
+            Email: formData.email.trim(),
             TipoServicio: formData.tipoServicio,
-            Motivo: formData.motivo
+            Motivo: formData.motivo.trim(),
+            Hp: ''
         };
 
-        try {
-            const response = await fetch(
-                'https://script.google.com/macros/s/AKfycbxduCLmtJXsyNmeZgu6uA27zBykzc9K7zDyP8nb1XFdQz1x2sIKzN4tJKHhSYmcS_OuFw/exec',
-                {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                }
-            );
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
-            return { success: true, message: 'Mensaje enviado correctamente' };
+        try {
+            // text/plain evita el preflight CORS; Apps Script lee el JSON desde postData.
+            // Sin 'no-cors' podemos leer la respuesta y saber si realmente se guardó.
+            const response = await fetch(ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+
+            if (!response.ok) {
+                return { success: false, message: MENSAJE_ERROR };
+            }
+
+            const result = await response.json();
+            if (result.status === 'success') {
+                return { success: true, message: 'Mensaje enviado correctamente' };
+            }
+            return { success: false, message: result.message || MENSAJE_ERROR };
         } catch (error) {
             console.error('Error al enviar el formulario:', error);
-            return { success: false, message: 'Error al enviar el mensaje. Inténtalo de nuevo.' };
+            return { success: false, message: MENSAJE_ERROR };
+        } finally {
+            clearTimeout(timer);
         }
     }
 }

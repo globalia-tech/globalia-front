@@ -99,6 +99,26 @@ const ContactForm = ({ onSubmitSuccess }) => {
                     </Alert>
                 )}
 
+                {/* Honeypot anti-spam: invisible para personas; los bots suelen rellenarlo */}
+                <Box
+                    aria-hidden="true"
+                    sx={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}
+                >
+                    <label>
+                        No completar este campo
+                        <input
+                            type="text"
+                            name="hp_extra_x7"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            data-lpignore="true"
+                            data-1p-ignore="true"
+                            value={formData.hp}
+                            onChange={(e) => handleInputChange('hp', e.target.value)}
+                        />
+                    </label>
+                </Box>
+
                 <Grid container spacing={3}>
                     {/* Información Personal */}
                     <Grid item xs={12} md={6}>
