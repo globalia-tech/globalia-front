@@ -75,11 +75,11 @@ En `index.html` el favicon, el `apple-touch-icon` y el manifest usan rutas absol
 ### Directivas de la CSP y por qué
 
 - `default-src 'self'`: por defecto, solo el propio dominio.
-- `script-src 'self'`: sin scripts inline ni de terceros.
+- `script-src 'self' https://static.cloudflareinsights.com`: sin scripts inline ni de terceros, salvo el script de Cloudflare Web Analytics (Cloudflare lo inyecta solo porque el sitio está detrás de Cloudflare).
 - `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`: MUI/Emotion inyecta estilos inline, por eso `'unsafe-inline'`; y las hojas de Google Fonts.
 - `font-src 'self' https://fonts.gstatic.com data:`: tipografías (Inter, Material Icons).
 - `img-src 'self' data: blob:`; `media-src 'self'`: imágenes y video propios.
-- `connect-src 'self' https://script.google.com https://script.googleusercontent.com`: el envío del formulario de contacto (el script redirige a `googleusercontent.com`).
+- `connect-src 'self' https://script.google.com https://script.googleusercontent.com`: el envío del formulario de contacto (el script redirige a `googleusercontent.com`), y `https://cloudflareinsights.com`, adonde Cloudflare Web Analytics envía las métricas.
 - `frame-src https://cal.com https://app.cal.com`: el calendario embebido.
 - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`: cierran vectores de inyección y clickjacking.
 
