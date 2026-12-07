@@ -84,7 +84,7 @@ function validate_(d) {
  * incluso si la celda tiene formato de texto. Un espacio inicial lo deja como texto plano.
  */
 function safe_(value) {
-  return /^[=+-@]/.test(value) ? ' ' + value : value;
+  return /^[=+\-@]/.test(value) ? ' ' + value : value;
 }
 
 /** Convierte a texto, quita caracteres de control y recorta. */
