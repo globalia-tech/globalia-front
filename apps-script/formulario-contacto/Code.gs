@@ -48,7 +48,7 @@ function doPost(e) {
     }
 
     lock.waitLock(10000);
-    appendRow_([new Date(), clean.nombre, clean.negocio, clean.telefono, clean.email, clean.tipoServicio, clean.motivo]);
+    appendRow_([new Date(), safe_(clean.nombre), safe_(clean.negocio), clean.telefono, safe_(clean.email), clean.tipoServicio, safe_(clean.motivo)]);
     cache.put(key, '1', DEDUPE_SECONDS);
     notify_(clean);
 
@@ -79,6 +79,14 @@ function validate_(d) {
   return { nombre: nombre, negocio: negocio, telefono: telefono, email: email, tipoServicio: tipo, motivo: motivo };
 }
 
+/**
+ * Sheets evalúa como fórmula todo texto que empiece por = + - @ al escribir con setValues,
+ * incluso si la celda tiene formato de texto. Un espacio inicial lo deja como texto plano.
+ */
+function safe_(value) {
+  return /^[=+-@]/.test(value) ? ' ' + value : value;
+}
+
 /** Convierte a texto, quita caracteres de control y recorta. */
 function str_(value, max) {
   return String(value == null ? '' : value)
@@ -105,8 +113,8 @@ function appendRow_(values) {
   var sheet = getSheet_();
   var row = sheet.getLastRow() + 1;
   var range = sheet.getRange(row, 1, 1, values.length);
-  // Formato texto en todas las columnas menos la fecha: evita que Sheets evalúe
-  // fórmulas (=, +, -, @) y que los teléfonos se conviertan en notación científica.
+  // Formato texto en todas las columnas menos la fecha: evita que los teléfonos se
+  // conviertan en número / notación científica. Las fórmulas se neutralizan con safe_().
   sheet.getRange(row, 2, 1, values.length - 1).setNumberFormat('@');
   range.setValues([values]);
   sheet.getRange(row, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
