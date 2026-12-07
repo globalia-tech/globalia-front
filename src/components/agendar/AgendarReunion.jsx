@@ -24,7 +24,9 @@ const Hero = styled(Box)(({ theme }) => ({
   overflow: 'hidden',
   color: theme.palette.common.white,
   textAlign: 'center',
-  padding: theme.spacing(6, 2),
+  // El header se superpone al hero: el padding superior suma la altura del header (88px móvil / 112px escritorio).
+  padding: theme.spacing(17, 2, 6),
+  [theme.breakpoints.up('md')]: { padding: theme.spacing(20, 2, 6) },
   '& > img': {
     position: 'absolute',
     inset: 0,
@@ -136,7 +138,7 @@ export default function AgendarReunion() {
               sx={{
                 display: 'block',
                 width: '100%',
-                height: { xs: 760, md: 700 },
+                height: { xs: 760, md: 670 },
                 border: 0,
                 borderRadius: '10px',
               }}
