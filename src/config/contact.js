@@ -18,3 +18,6 @@ export const getWhatsAppUrl = (message) => {
 // Se puede pisar por URL con ?theme=light|dark (cualquier otro valor se ignora).
 export const CAL_THEME = 'light';
 export const CAL_THEMES = ['light', 'dark', 'auto'];
+
+// Correo de contacto público de AegaTech (header, footer y página de desarrollo web).
+export const CONTACT_EMAIL = 'info@aega-tech.com';

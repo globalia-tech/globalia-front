@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { Email, WhatsApp } from '@mui/icons-material';
-import { getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
+import { CONTACT_EMAIL, getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
 
 export default function ContactSection() {
     return (
@@ -12,8 +12,8 @@ export default function ContactSection() {
                 <ContactItem
                     label="Email:"
                     icon={<Email fontSize="small" />}
-                    text="info@globalia-tech.com"
-                    href="mailto:info@globalia-tech.com"
+                    text={CONTACT_EMAIL}
+                    href={`mailto:${CONTACT_EMAIL}`}
                 />
                 <ContactItem
                     label="WhatsApp:"
