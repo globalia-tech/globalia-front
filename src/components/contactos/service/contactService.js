@@ -1,7 +1,7 @@
 const ENDPOINT =
     'https://script.google.com/macros/s/AKfycbxduCLmtJXsyNmeZgu6uA27zBykzc9K7zDyP8nb1XFdQz1x2sIKzN4tJKHhSYmcS_OuFw/exec';
 
-const TIMEOUT_MS = 20000;
+const TIMEOUT_MS = 30000;
 const MENSAJE_ERROR =
     'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
 
