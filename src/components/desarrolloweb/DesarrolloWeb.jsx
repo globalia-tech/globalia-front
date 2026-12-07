@@ -21,6 +21,7 @@ import imagenCustomDesign01 from "../../assets/customdesign01.png";
 import imagenCustomDesign02 from "../../assets/customdesign02.png";
 import imagenCustomDesign03 from "../../assets/customdesign03.png";
 import imagenCustomDesign04 from "../../assets/customdesign04.png";
+import { CONTACT_EMAIL } from '../../config/contact';
 
 const DesarrolloWeb = () => {
   const theme = useTheme();
@@ -139,7 +140,7 @@ const DesarrolloWeb = () => {
       <SoporteSection
         title="SOPORTE AEGATECH"
         content="Si ya eres nuestro cliente, puedes comunicarte con nosotros por cualquier duda o inconveniente, a la brevedad te estaremos respondiendo."
-        email="info@globalia-tech.com"
+        email={CONTACT_EMAIL}
       />
     </Box>
   );

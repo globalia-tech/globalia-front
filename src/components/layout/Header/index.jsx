@@ -6,7 +6,7 @@ import DesktopMenu from './DesktopMenu';
 import MobileMenu from './MobileMenu';
 import PrimaryButton from '../../common/PrimaryButton';
 import { useState } from 'react';
-import { getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
+import { CONTACT_EMAIL, getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
 
 // Alturas de las barras
 const CONTACT_BAR_HEIGHT = { xs: 32, md: 40 };
@@ -63,9 +63,9 @@ export default function Header() {
                         text={isMobile ? null : WHATSAPP_DISPLAY}
                     />
                     <ContactInfo
-                        href="mailto:info@globalia-tech.com"
+                        href={`mailto:${CONTACT_EMAIL}`}
                         icon={<Email fontSize="small" />}
-                        text={isMobile ? null : "info@globalia-tech.com"}
+                        text={isMobile ? null : CONTACT_EMAIL}
                     />
                 </Box>
                 {/* Social Icons */}
