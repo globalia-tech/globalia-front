@@ -58,7 +58,7 @@ En `index.html` el favicon, el `apple-touch-icon` y el manifest usan rutas absol
 
 - Dokploy con Nixpacks (`nixpacks.toml`): `npm ci`, `npm run build`, `npm start`.
 - `npm start` ejecuta `serve -s dist -c ../serve.json`. `-s` hace el fallback a `index.html`, por eso las rutas de la SPA funcionan al abrirlas directo. La ruta de `-c` es relativa a `dist`.
-- `public/_redirects` es de Netlify. Netlify no lee `serve.json`: las cabeceras de la sección siguiente solo aplican en Dokploy.
+- Dokploy es la única plataforma de despliegue. Se eliminaron las configuraciones de Vercel, Netlify, Apache y GitHub Pages (`vercel.json`, `_redirects`, `.htaccess`, `gh-pages`).
 
 ## 5. Cabeceras de seguridad y CSP (`serve.json`)
 
