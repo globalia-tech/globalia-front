@@ -71,7 +71,7 @@ const HeroSection = ({ setActiveSection, scrollToRef }) => {
     return (
         <HeroContainer>
             {/* Imagen principal (LCP): se carga de inmediato y con prioridad alta */}
-            <img src={imagen} alt="Hero" loading="eager" fetchPriority="high" decoding="async" />
+            <img src={imagen} alt="Hero" loading="eager" fetchpriority="high" decoding="async" />
             <HeroContent totalHeaderHeight={totalHeaderHeight} sx={{ mb: 10 }}>
                 <Typography variant="h1" sx={{ mb: 2 }}>
                     Todo lo que necesitas

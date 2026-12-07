@@ -107,7 +107,6 @@ const PlantillasGallery = ({
           <PlantillaItemMobile key={index}>
             <img 
               src={img}
-              loading="lazy"
               alt={`Plantilla web ${index + 1}`} 
               style={{ 
                 width: '100%', 

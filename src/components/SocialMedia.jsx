@@ -373,7 +373,7 @@ export default function SocialMedia() {
           <CTAContainer>
             <ImageContainer>
               <VideoWrapper>
-                <VideoItem controls muted loop playsInline preload="metadata">
+                <VideoItem controls muted loop playsInline preload="metadata" poster={imagenRedesImg01}>
                   <source src={imagenRedesVideo01} type="video/mp4" />
                   Tu navegador no soporta el elemento de video.
                 </VideoItem>
