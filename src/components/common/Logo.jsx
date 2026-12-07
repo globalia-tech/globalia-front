@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import isotipoAegaWhite from '../../assets/isotipo-aega-white.png';
+import isotipoAegaWhite from '../../assets/isotipo-aega-white.webp';
 
 const Logo = ({ width = 48, height = 36 }) => (
   <Box

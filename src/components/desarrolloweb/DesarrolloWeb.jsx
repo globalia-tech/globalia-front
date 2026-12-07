@@ -11,16 +11,16 @@ import FinalDescriptionSection from './FinalDescriptionSection';
 import SoporteSection from './SoporteSection';
 
 // Importación de imágenes
-import imagenDesarrolloWeb from "../../assets/desarrollo-web.png";
-import imagenPlantilla01 from "../../assets/plantilla01.png";
-import imagenPlantilla02 from "../../assets/plantilla02.png";
-import imagenPlantilla03 from "../../assets/plantilla03.png";
-import imagenPlantilla04 from "../../assets/plantilla04.png";
-import imagenPlantilla05 from "../../assets/plantilla05.png";
-import imagenCustomDesign01 from "../../assets/customdesign01.png";
-import imagenCustomDesign02 from "../../assets/customdesign02.png";
-import imagenCustomDesign03 from "../../assets/customdesign03.png";
-import imagenCustomDesign04 from "../../assets/customdesign04.png";
+import imagenDesarrolloWeb from "../../assets/desarrollo-web.webp";
+import imagenPlantilla01 from "../../assets/plantilla01.webp";
+import imagenPlantilla02 from "../../assets/plantilla02.webp";
+import imagenPlantilla03 from "../../assets/plantilla03.webp";
+import imagenPlantilla04 from "../../assets/plantilla04.webp";
+import imagenPlantilla05 from "../../assets/plantilla05.webp";
+import imagenCustomDesign01 from "../../assets/customdesign01.webp";
+import imagenCustomDesign02 from "../../assets/customdesign02.webp";
+import imagenCustomDesign03 from "../../assets/customdesign03.webp";
+import imagenCustomDesign04 from "../../assets/customdesign04.webp";
 import { CONTACT_EMAIL } from '../../config/contact';
 
 const DesarrolloWeb = () => {

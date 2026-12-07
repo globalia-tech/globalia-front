@@ -8,8 +8,8 @@ import {
     styled
 } from '@mui/material';
 import ContactForm from '../ContactForm/ContactForm';
-import frameImage from '../../../assets/Medida-frame-Hero-distintas-secciones-Desktop.jpg'
-import frameImage2 from '../../../assets/Frame4343.jpg';
+import frameImage from '../../../assets/Medida-frame-Hero-distintas-secciones-Desktop.webp'
+import frameImage2 from '../../../assets/Frame4343.webp';
 
 const HeroSection = styled(Box)(({ theme }) => ({
     position: 'relative',
