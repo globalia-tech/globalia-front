@@ -161,12 +161,12 @@ const QuienesSomos = () => {
 
             <TecnologiasSection
                 iconos={[
-                    <JavaIcon/>,
-                    <ReactIcon/>,
-                   <AngularIcon/>,
-                    <PhpIcon/>,
-                    <NextIcon/>,
-                    <FigmaIcon/>
+                    <JavaIcon key="java"/>,
+                    <ReactIcon key="react"/>,
+                   <AngularIcon key="angular"/>,
+                    <PhpIcon key="php"/>,
+                    <NextIcon key="next"/>,
+                    <FigmaIcon key="figma"/>
                 ]}
             />
 

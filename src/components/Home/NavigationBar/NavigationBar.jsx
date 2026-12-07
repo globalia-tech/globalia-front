@@ -21,11 +21,12 @@ const FixedAppBar = styled(AppBar, {
     right: 0,
 }));
 
+const sections = ['Categorías de proyectos', 'Por qué elegirnos', 'Preguntas frecuentes'];
+
 const NavigationBar = ({ activeSection: externalActiveSection, sectionRefs }) => {
     const [scrolled, setScrolled] = useState(false);
     // Mantener un estado interno para la sección activa
     const [internalActiveSection, setInternalActiveSection] = useState(externalActiveSection || 'Categorías de proyectos');
-    const sections = ['Categorías de proyectos', 'Por qué elegirnos', 'Preguntas frecuentes'];
 
     // Actualizar el estado interno cuando cambia la prop externa
     useEffect(() => {
@@ -67,7 +68,7 @@ const NavigationBar = ({ activeSection: externalActiveSection, sectionRefs }) =>
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [sectionRefs, sections, internalActiveSection]);
+    }, [sectionRefs, internalActiveSection]);
 
     // Función para manejar el scroll hacia las secciones
     const handleSectionScroll = (section) => {

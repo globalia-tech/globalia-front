@@ -21,7 +21,7 @@ const SuccessModal = ({ open, onClose }) => {
     }, [open, isMobile, isTablet]);
 
     // Estilos del modal completamente responsivos
-    const modalStyle = {
+    const modalStyle = React.useMemo(() => ({
         // Centrado responsivo usando flexbox y transform
         position: 'absolute',
         top: '50%',
@@ -58,7 +58,7 @@ const SuccessModal = ({ open, onClose }) => {
         
         // Transición suave para cambios de tamaño
         transition: 'all 0.3s ease-in-out',
-    };
+    }), [isMobile, isTablet, theme.zIndex.modal]);
 
     // Logging mejorado para debugging
     React.useEffect(() => {

@@ -1,11 +1,11 @@
-import { AppBar, Toolbar, Box, Typography, IconButton, useTheme, useMediaQuery, Slide } from '@mui/material';
+import { AppBar, Toolbar, Box, Typography, IconButton, useTheme, useMediaQuery } from '@mui/material';
 import { WhatsApp, Email, Instagram, Facebook, LinkedIn } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import Logo from '../../common/Logo';
 import DesktopMenu from './DesktopMenu';
 import MobileMenu from './MobileMenu';
 import PrimaryButton from '../../common/PrimaryButton';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { getWhatsAppUrl, WHATSAPP_DISPLAY } from '../../../config/contact';
 
 // Alturas de las barras
