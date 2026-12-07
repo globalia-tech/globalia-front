@@ -8,7 +8,8 @@ export const useContactForm = () => {
         numeroTelefonico: '',
         email: '',
         tipoServicio: '',
-        motivo: ''
+        motivo: '',
+        website: ''
     });
 
     const [errors, setErrors] = useState({});
@@ -76,7 +77,8 @@ export const useContactForm = () => {
             numeroTelefonico: '',
             email: '',
             tipoServicio: '',
-            motivo: ''
+            motivo: '',
+        website: ''
         });
         setErrors({});
     };
