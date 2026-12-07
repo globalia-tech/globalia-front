@@ -8,7 +8,7 @@ const MENSAJE_ERROR =
 export class ContactService {
     static async submitContactForm(formData) {
         // Honeypot: si un bot rellenó el campo oculto, se simula éxito sin enviar nada.
-        if (formData.website) {
+        if (formData.hp) {
             return { success: true, message: 'Mensaje enviado correctamente' };
         }
 
@@ -19,7 +19,7 @@ export class ContactService {
             Email: formData.email.trim(),
             TipoServicio: formData.tipoServicio,
             Motivo: formData.motivo.trim(),
-            Website: ''
+            Hp: ''
         };
 
         const controller = new AbortController();

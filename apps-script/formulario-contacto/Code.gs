@@ -12,7 +12,8 @@
 
 var SHEET_NAME = 'Contactos';
 var HEADERS = ['Fecha', 'Nombre', 'Negocio', 'Telefono', 'Email', 'TipoServicio', 'Motivo'];
-var DEDUPE_SECONDS = 120; // ignora el mismo email+telefono reenviado dentro de este tiempo
+var DEDUPE_SECONDS = 120; // ignora el MISMO mensaje exacto reenviado dentro de este tiempo
+var MAX_PER_MINUTE = 30;  // tope global de envios por minuto (endpoint publico)
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -29,7 +30,7 @@ function doPost(e) {
     }
 
     // Honeypot: un bot rellenó el campo oculto. Se responde "ok" sin guardar.
-    if (data.Website) {
+    if (data.Hp || data.Website) {
       return json_({ status: 'success', message: 'Datos guardados' });
     }
 
@@ -38,18 +39,34 @@ function doPost(e) {
       return json_({ status: 'error', message: clean.error });
     }
 
-    // Anti-duplicados (doble clic, reintentos tras un timeout).
+    // Anti-duplicados y tope de frecuencia: todo dentro del lock para que sea atómico.
     var cache = CacheService.getScriptCache();
     var key = 'c_' + Utilities.base64EncodeWebSafe(
-      Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, clean.email + '|' + clean.telefono)
+      Utilities.computeDigest(
+        Utilities.DigestAlgorithm.MD5,
+        [clean.email, clean.telefono, clean.nombre, clean.negocio, clean.tipoServicio, clean.motivo].join('|')
+      )
     );
+
+    lock.waitLock(10000);
+
+    // Mismo mensaje exacto reenviado (doble clic, reintento tras un timeout): se ignora.
+    // Un mensaje corregido o distinto del mismo contacto SÍ se guarda.
     if (cache.get(key)) {
       return json_({ status: 'success', message: 'Datos guardados' });
     }
 
-    lock.waitLock(10000);
+    // Tope global por minuto: evita que un bot inunde la hoja y agote la cuota de correo.
+    var bucket = 'rate_' + Math.floor(Date.now() / 60000);
+    var count = Number(cache.get(bucket)) || 0;
+    if (count >= MAX_PER_MINUTE) {
+      return json_({ status: 'error', message: 'Demasiadas solicitudes, inténtalo en un minuto' });
+    }
+    cache.put(bucket, String(count + 1), 90);
+
     appendRow_([new Date(), safe_(clean.nombre), safe_(clean.negocio), clean.telefono, safe_(clean.email), clean.tipoServicio, safe_(clean.motivo)]);
     cache.put(key, '1', DEDUPE_SECONDS);
+    lock.releaseLock(); // el correo es lento: no debe retener el lock
     notify_(clean);
 
     return json_({ status: 'success', message: 'Datos guardados' });
@@ -80,8 +97,10 @@ function validate_(d) {
 }
 
 /**
- * Sheets evalúa como fórmula todo texto que empiece por = + - @ al escribir con setValues,
- * incluso si la celda tiene formato de texto. Un espacio inicial lo deja como texto plano.
+ * Comprobado en la hoja real: un texto que empieza por "=" se evalúa como fórmula con setValues
+ * aunque la celda tenga formato de texto. Por precaución se trata igual a + - @. Un espacio
+ * inicial lo deja como texto plano. El teléfono (empieza por "+") se valida con regex y se
+ * guarda correctamente en la columna de texto, así que no necesita esto.
  */
 function safe_(value) {
   return /^[=+\-@]/.test(value) ? ' ' + value : value;
@@ -158,7 +177,7 @@ function probarGuardado() {
         Email: 'prueba@example.com',
         TipoServicio: 'desarrollo-web',
         Motivo: '=1+1 (debe quedar como texto)',
-        Website: ''
+        Hp: ''
       })
     }
   });

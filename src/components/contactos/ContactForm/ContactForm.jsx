@@ -102,17 +102,19 @@ const ContactForm = ({ onSubmitSuccess }) => {
                 {/* Honeypot anti-spam: invisible para personas; los bots suelen rellenarlo */}
                 <Box
                     aria-hidden="true"
-                    sx={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}
+                    sx={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}
                 >
                     <label>
                         No completar este campo
                         <input
                             type="text"
-                            name="website"
+                            name="hp_extra_x7"
                             tabIndex={-1}
                             autoComplete="off"
-                            value={formData.website}
-                            onChange={(e) => handleInputChange('website', e.target.value)}
+                            data-lpignore="true"
+                            data-1p-ignore="true"
+                            value={formData.hp}
+                            onChange={(e) => handleInputChange('hp', e.target.value)}
                         />
                     </label>
                 </Box>
