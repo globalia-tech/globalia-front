@@ -4,11 +4,11 @@ import PrimaryButton, { ArrowIcon } from './common/PrimaryButton';
 import { Link } from 'react-router-dom';
 
 // Import assets
-import imagenSocialMedia from "../assets/social-media.png";
-import imagenSocialMediaMobile from "../assets/social-media-mobile.png";
-import imagenCommunityManager from "../assets/community-manager-service.png";
+import imagenSocialMedia from "../assets/social-media.webp";
+import imagenSocialMediaMobile from "../assets/social-media-mobile.webp";
+import imagenCommunityManager from "../assets/community-manager-service.webp";
 import imagenRedesVideo01 from "../assets/redes-video01.mp4";
-import imagenRedesImg01 from "../assets/redes-img01.jpg";
+import imagenRedesImg01 from "../assets/redes-img01.webp";
 
 // Styled components
 const HeroSection = styled(Box)(({ theme }) => ({
@@ -316,6 +316,7 @@ export default function SocialMedia() {
               <ResponsiveImage
                   src={imagenCommunityManager}
                   alt="Call to action social media"
+                    loading="lazy"
               />
              <PrimaryButton
                                          variant="contained"
@@ -372,13 +373,14 @@ export default function SocialMedia() {
           <CTAContainer>
             <ImageContainer>
               <VideoWrapper>
-                <VideoItem controls muted loop playsInline>
+                <VideoItem controls muted loop playsInline preload="metadata" poster={imagenRedesImg01}>
                   <source src={imagenRedesVideo01} type="video/mp4" />
                   Tu navegador no soporta el elemento de video.
                 </VideoItem>
                 <ImageItem
                     src={imagenRedesImg01}
                     alt="Call to action social media"
+                    loading="lazy"
                 />
               </VideoWrapper>
               <PrimaryButton

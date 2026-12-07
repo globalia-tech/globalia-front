@@ -452,6 +452,7 @@ const CustomDesignGallery = ({
                       <img 
                         src={pair.laptop.src} 
                         alt={pair.laptop.alt}
+                        loading="lazy"
                       />
                     </LaptopContainer>
                     
@@ -460,6 +461,7 @@ const CustomDesignGallery = ({
                       <img 
                         src={pair.mobile.src} 
                         alt={pair.mobile.alt}
+                        loading="lazy"
                       />
                     </MobileContainer>
                   </DeviceWrapper>

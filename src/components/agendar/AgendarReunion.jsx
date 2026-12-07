@@ -5,8 +5,8 @@ import { WhatsApp } from '@mui/icons-material';
 import PrimaryButton from '../common/PrimaryButton';
 import { CAL_THEME, CAL_THEMES, getWhatsAppUrl } from '../../config/contact';
 import { sanitizeEmail, sanitizeInstitucion } from './sanitizeParams';
-import frameImage from '../../assets/Medida-frame-Hero-distintas-secciones-Desktop.jpg';
-import frameImage2 from '../../assets/Frame4343.jpg';
+import frameImage from '../../assets/Medida-frame-Hero-distintas-secciones-Desktop.webp';
+import frameImage2 from '../../assets/Frame4343.webp';
 
 // Evento público de Cal.com (sin claves ni tokens).
 const CAL_BOOKING_URL = 'https://cal.com/aegatech/demo-foredu';
